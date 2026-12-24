@@ -23,7 +23,6 @@ The platform connects talented individuals from different academic and professio
 ### 🛠️ Technologies
 - **Frontend:** React.js
 - **Backend:** ASP.NET Core / .NET
-- **Database:** [Your Database Technology]
 
 TalentBridge aims to make recruitment more accessible, efficient, and focused on skills and potential rather than experience alone.
 
