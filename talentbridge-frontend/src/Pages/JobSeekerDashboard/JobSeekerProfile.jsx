@@ -1,28 +1,15 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 function JobSeekerProfile() {
   const [showEditModal, setShowEditModal] = useState(false);
+  const [profilePhoto, setProfilePhoto] = useState(
+    () => localStorage.getItem("jobSeekerProfilePhoto") || "",
+  );
   const [cvFile, setCvFile] = useState(null);
   const [editingLink, setEditingLink] = useState(null);
   const [linkInput, setLinkInput] = useState("");
-  const [projects, setProjects] = useState([
-    {
-      id: 1,
-      title: "Project Title",
-      description:
-        "Write a short description explaining the project, your contribution, and what you achieved.",
-      skills: ["React", "JavaScript"],
-      link: "https://projecttitle.com",
-    },
-    {
-      id: 2,
-      title: "Creative Project",
-      description:
-        "Showcase another project, design, research work, or practical achievement.",
-      skills: ["Design", "Creativity"],
-      link: "https://creativeproject.com",
-    },
-  ]);
+  const [editingProjectId, setEditingProjectId] = useState(null);
+  const [projects, setProjects] = useState([]);
 
   const [showProjectModal, setShowProjectModal] = useState(false);
 
@@ -38,14 +25,146 @@ function JobSeekerProfile() {
   });
 
   const [profile, setProfile] = useState({
-    fullName: "Job Seeker Name",
-    jobTitle: "Your Professional Title",
-    email: "jobseeker@example.com",
-    phone: "+961 XX XXX XXX",
-    location: "Lebanon",
-    about:
-      "Write a short professional introduction describing your background, interests, skills, and career goals.",
+    fullName: "",
+    jobTitle: "",
+    email: "",
+    phone: "",
+    location: "",
+    about: "",
   });
+
+  const [education, setEducation] = useState([]);
+
+  const [showEducationModal, setShowEducationModal] = useState(false);
+  const [editingEducationId, setEditingEducationId] = useState(null);
+
+  const [newEducation, setNewEducation] = useState({
+    degree: "",
+    institution: "",
+    period: "",
+    description: "",
+  });
+
+  const [experience, setExperience] = useState([]);
+
+  const [skills, setSkills] = useState([]);
+
+  const [newSkill, setNewSkill] = useState("");
+
+  const [cvUploaded, setCvUploaded] = useState(
+    () => localStorage.getItem("jobSeekerCVUploaded") === "true",
+  );
+
+  useEffect(() => {
+    const profileData = {
+      profile,
+      education,
+      experience,
+      skills,
+      projects,
+      socialLinks,
+      cvUploaded,
+    };
+
+    localStorage.setItem("jobSeekerProfileData", JSON.stringify(profileData));
+  }, [
+    profile,
+    education,
+    experience,
+    skills,
+    projects,
+    socialLinks,
+    cvUploaded,
+  ]);
+
+  useEffect(() => {
+    localStorage.setItem("jobSeekerCVUploaded", String(cvUploaded));
+  }, [cvUploaded]);
+
+  const handleAddSkill = (e) => {
+    e.preventDefault();
+
+    const skill = newSkill.trim();
+
+    if (
+      skill &&
+      !skills.some((item) => item.toLowerCase() === skill.toLowerCase())
+    ) {
+      setSkills((prev) => [...prev, skill]);
+      setNewSkill("");
+    }
+  };
+
+  const handleRemoveSkill = (skillToRemove) => {
+    setSkills((prev) => prev.filter((skill) => skill !== skillToRemove));
+  };
+
+  const [showExperienceModal, setShowExperienceModal] = useState(false);
+  const [editingExperienceId, setEditingExperienceId] = useState(null);
+
+  const [newExperience, setNewExperience] = useState({
+    position: "",
+    company: "",
+    period: "",
+    description: "",
+  });
+
+  const handleExperienceChange = (e) => {
+    const { name, value } = e.target;
+
+    setNewExperience((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const handleSaveExperience = (e) => {
+    e.preventDefault();
+
+    if (editingExperienceId) {
+      setExperience((prev) =>
+        prev.map((item) =>
+          item.id === editingExperienceId
+            ? { ...item, ...newExperience }
+            : item,
+        ),
+      );
+    } else {
+      setExperience((prev) => [
+        ...prev,
+        {
+          id: Date.now(),
+          ...newExperience,
+        },
+      ]);
+    }
+
+    setNewExperience({
+      position: "",
+      company: "",
+      period: "",
+      description: "",
+    });
+
+    setEditingExperienceId(null);
+    setShowExperienceModal(false);
+  };
+
+  const handleEditExperience = (item) => {
+    setEditingExperienceId(item.id);
+    setNewExperience({
+      position: item.position,
+      company: item.company,
+      period: item.period,
+      description: item.description,
+    });
+
+    setShowExperienceModal(true);
+  };
+
+  const handleRemoveExperience = (id) => {
+    setExperience((prev) => prev.filter((item) => item.id !== id));
+  };
 
   const handleProfileChange = (e) => {
     const { name, value } = e.target;
@@ -66,6 +185,7 @@ function JobSeekerProfile() {
 
     if (file && file.type === "application/pdf") {
       setCvFile(file);
+      setCvUploaded(true);
     } else {
       alert("Please upload a PDF file.");
     }
@@ -109,8 +229,7 @@ function JobSeekerProfile() {
   const handleAddProject = (e) => {
     e.preventDefault();
 
-    const project = {
-      id: Date.now(),
+    const projectData = {
       title: newProject.title,
       description: newProject.description,
       skills: newProject.skills
@@ -120,8 +239,27 @@ function JobSeekerProfile() {
       link: newProject.link,
     };
 
-    setProjects((prev) => [...prev, project]);
+    if (editingProjectId) {
+      // Update existing project
+      setProjects((prev) =>
+        prev.map((project) =>
+          project.id === editingProjectId
+            ? { ...project, ...projectData }
+            : project,
+        ),
+      );
+    } else {
+      // Add new project
+      setProjects((prev) => [
+        ...prev,
+        {
+          id: Date.now(),
+          ...projectData,
+        },
+      ]);
+    }
 
+    // Reset form
     setNewProject({
       title: "",
       description: "",
@@ -129,6 +267,7 @@ function JobSeekerProfile() {
       link: "",
     });
 
+    setEditingProjectId(null);
     setShowProjectModal(false);
   };
 
@@ -136,17 +275,114 @@ function JobSeekerProfile() {
     setProjects((prev) => prev.filter((project) => project.id !== id));
   };
 
+  const handleEditProject = (project) => {
+    setEditingProjectId(project.id);
+
+    setNewProject({
+      title: project.title,
+      description: project.description,
+      skills: project.skills.join(", "),
+      link: project.link,
+    });
+
+    setShowProjectModal(true);
+  };
+
+  const handleEducationChange = (e) => {
+    const { name, value } = e.target;
+
+    setNewEducation((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const handleSaveEducation = (e) => {
+    e.preventDefault();
+
+    if (editingEducationId) {
+      setEducation((prev) =>
+        prev.map((item) =>
+          item.id === editingEducationId ? { ...item, ...newEducation } : item,
+        ),
+      );
+    } else {
+      setEducation((prev) => [
+        ...prev,
+        {
+          id: Date.now(),
+          ...newEducation,
+        },
+      ]);
+    }
+
+    setNewEducation({
+      degree: "",
+      institution: "",
+      period: "",
+      description: "",
+    });
+
+    setEditingEducationId(null);
+    setShowEducationModal(false);
+  };
+
+  const handleEditEducation = (item) => {
+    setEditingEducationId(item.id);
+    setNewEducation({
+      degree: item.degree,
+      institution: item.institution,
+      period: item.period,
+      description: item.description,
+    });
+
+    setShowEducationModal(true);
+  };
+
+  const handleRemoveEducation = (id) => {
+    setEducation((prev) => prev.filter((item) => item.id !== id));
+  };
+
+  const handleProfilePhotoUpload = (e) => {
+    const file = e.target.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      alert("Please select an image file.");
+      return;
+    }
+
+    if (file.size > 2 * 1024 * 1024) {
+      alert("Please choose an image smaller than 2 MB.");
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onloadend = () => {
+      const imageData = reader.result;
+
+      setProfilePhoto(imageData);
+      localStorage.setItem("jobSeekerProfilePhoto", imageData);
+
+      window.dispatchEvent(new Event("profilePhotoUpdated"));
+    };
+
+    reader.readAsDataURL(file);
+    e.target.value = "";
+  };
+
+  const handleRemoveProfilePhoto = () => {
+    setProfilePhoto("");
+    localStorage.removeItem("jobSeekerProfilePhoto");
+
+    window.dispatchEvent(new Event("profilePhotoUpdated"));
+  };
+
   return (
     <div className="jobSeekerProfile">
       <div className="profilePageHeader">
-        <div>
-          <h2>My Professional Profile</h2>
-          <p>
-            Build your professional identity and help companies discover your
-            potential.
-          </p>
-        </div>
-
         <button
           className="editProfileBtn"
           onClick={() => setShowEditModal(true)}
@@ -164,7 +400,35 @@ function JobSeekerProfile() {
         </div>
 
         <div className="profilePersonalInfo">
-          <div className="profileAvatar">JS</div>
+          <div className="profileAvatarContainer">
+            <div className="profileAvatar">
+              {profilePhoto ? <img src={profilePhoto} alt="Profile" /> : "JS"}
+            </div>
+
+            <div className="profilePhotoActions">
+              <label htmlFor="profilePhotoUpload" className="profileLinkBtn">
+                {profilePhoto ? "Change Photo" : "Upload Photo"}
+              </label>
+
+              <input
+                type="file"
+                id="profilePhotoUpload"
+                accept="image/*"
+                onChange={handleProfilePhotoUpload}
+                hidden
+              />
+
+              {profilePhoto && (
+                <button
+                  type="button"
+                  className="profileLinkBtn"
+                  onClick={handleRemoveProfilePhoto}
+                >
+                  Remove
+                </button>
+              )}
+            </div>
+          </div>
 
           <div className="profileDetails">
             <h2>{profile.fullName}</h2>
@@ -207,22 +471,52 @@ function JobSeekerProfile() {
             <h3>Education</h3>
             <p>Academic background and qualifications.</p>
           </div>
+
+          <button
+            className="addProjectBtn"
+            onClick={() => {
+              setEditingEducationId(null);
+              setNewEducation({
+                degree: "",
+                institution: "",
+                period: "",
+                description: "",
+              });
+              setShowEducationModal(true);
+            }}
+          >
+            + Add Education
+          </button>
         </div>
 
         <div className="profileTimeline">
-          <div className="profileTimelineItem">
-            <div className="timelineDot"></div>
+          {education.map((item) => (
+            <div className="profileTimelineItem" key={item.id}>
+              <div className="timelineDot"></div>
 
-            <div>
-              <h4>Bachelor's Degree in Computer Science</h4>
-              <p className="timelineInstitution">University Name</p>
-              <span>2023 – 2027</span>
-              <p className="timelineDescription">
-                Add a short description of your studies, achievements, or
-                relevant coursework.
-              </p>
+              <div>
+                <h4>{item.degree}</h4>
+                <p className="timelineInstitution">{item.institution}</p>
+                <span>{item.period}</span>
+
+                <p className="timelineDescription">{item.description}</p>
+
+                <button
+                  className="profileLinkBtn"
+                  onClick={() => handleEditEducation(item)}
+                >
+                  Edit
+                </button>
+
+                <button
+                  className="profileLinkBtn"
+                  onClick={() => handleRemoveEducation(item.id)}
+                >
+                  Remove
+                </button>
+              </div>
             </div>
-          </div>
+          ))}
         </div>
       </div>
       {/* Experience */}
@@ -235,25 +529,55 @@ function JobSeekerProfile() {
               training.
             </p>
           </div>
+
+          <button
+            className="addProjectBtn"
+            onClick={() => {
+              setEditingExperienceId(null);
+              setNewExperience({
+                position: "",
+                company: "",
+                period: "",
+                description: "",
+              });
+              setShowExperienceModal(true);
+            }}
+          >
+            + Add Experience
+          </button>
         </div>
 
         <div className="profileTimeline">
-          <div className="profileTimelineItem">
-            <div className="timelineDot"></div>
+          {experience.map((item) => (
+            <div className="profileTimelineItem" key={item.id}>
+              <div className="timelineDot"></div>
 
-            <div>
-              <h4>Job Position / Internship Title</h4>
-              <p className="timelineInstitution">Company Name</p>
-              <span>June 2026 – August 2026</span>
+              <div>
+                <h4>{item.position}</h4>
+                <p className="timelineInstitution">{item.company}</p>
+                <span>{item.period}</span>
 
-              <p className="timelineDescription">
-                Describe your responsibilities, the tasks you completed, and the
-                skills you developed during this experience.
-              </p>
+                <p className="timelineDescription">{item.description}</p>
+
+                <button
+                  className="profileLinkBtn"
+                  onClick={() => handleEditExperience(item)}
+                >
+                  Edit
+                </button>
+
+                <button
+                  className="profileLinkBtn"
+                  onClick={() => handleRemoveExperience(item.id)}
+                >
+                  Remove
+                </button>
+              </div>
             </div>
-          </div>
+          ))}
         </div>
       </div>
+
       {/* Skills */}
       <div className="profileSection">
         <div className="profileSectionHeader">
@@ -263,14 +587,33 @@ function JobSeekerProfile() {
           </div>
         </div>
 
+        <form className="addSkillForm" onSubmit={handleAddSkill}>
+          <input
+            type="text"
+            value={newSkill}
+            onChange={(e) => setNewSkill(e.target.value)}
+            placeholder="Enter a skill..."
+          />
+
+          <button type="submit" className="addProjectBtn">
+            + Add Skill
+          </button>
+        </form>
+
         <div className="profileSkills">
-          <span>React.js</span>
-          <span>JavaScript</span>
-          <span>C#</span>
-          <span>ASP.NET Core</span>
-          <span>SQL</span>
-          <span>Problem Solving</span>
-          <span>Teamwork</span>
+          {skills.map((skill, index) => (
+            <span className="skillItem" key={index}>
+              {skill}
+
+              <button
+                type="button"
+                onClick={() => handleRemoveSkill(skill)}
+                aria-label={`Remove ${skill}`}
+              >
+                ×
+              </button>
+            </span>
+          ))}
         </div>
       </div>
       {/* CV and Social Links */}
@@ -310,7 +653,10 @@ function JobSeekerProfile() {
             {cvFile && (
               <button
                 className="profileLinkBtn"
-                onClick={() => setCvFile(null)}
+                onClick={() => {
+                  setCvFile(null);
+                  setCvUploaded(false);
+                }}
                 type="button"
               >
                 Remove
@@ -403,7 +749,18 @@ function JobSeekerProfile() {
 
           <button
             className="addProjectBtn"
-            onClick={() => setShowProjectModal(true)}
+            onClick={() => {
+              setEditingProjectId(null);
+
+              setNewProject({
+                title: "",
+                description: "",
+                skills: "",
+                link: "",
+              });
+
+              setShowProjectModal(true);
+            }}
           >
             + Add Project
           </button>
@@ -417,12 +774,26 @@ function JobSeekerProfile() {
               <div>
                 <h4>{project.title}</h4>
                 <p>{project.description}</p>
-
                 <div className="profileSkills">
                   {project.skills.map((skill, index) => (
                     <span key={index}>{skill}</span>
                   ))}
                 </div>
+                <br />
+                <button
+                  className="profileLinkBtn"
+                  type="button"
+                  onClick={() => handleRemoveProject(project.id)}
+                >
+                  Remove Project
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleEditProject(project)}
+                  className="profileLinkBtn"
+                >
+                  Edit Project
+                </button>
                 {project.link && (
                   <a
                     href={project.link}
@@ -433,15 +804,6 @@ function JobSeekerProfile() {
                     View Project →
                   </a>
                 )}
-                <br />
-                <br />
-                <button
-                  className="profileLinkBtn"
-                  type="button"
-                  onClick={() => handleRemoveProject(project.id)}
-                >
-                  Remove Project
-                </button>
               </div>
             </div>
           ))}
@@ -608,14 +970,17 @@ function JobSeekerProfile() {
           <div className="profileModal">
             <div className="profileModalHeader">
               <div>
-                <h2>Add New Project</h2>
+                <h2>{editingProjectId ? "Edit Project" : "Add New Project"}</h2>
                 <p>Showcase your work and achievements.</p>
               </div>
 
               <button
                 className="closeModalBtn"
                 type="button"
-                onClick={() => setShowProjectModal(false)}
+                onClick={() => {
+                  setShowProjectModal(false);
+                  setEditingProjectId(null);
+                }}
               >
                 ×
               </button>
@@ -672,13 +1037,196 @@ function JobSeekerProfile() {
                 <button
                   type="button"
                   className="cancelModalBtn"
-                  onClick={() => setShowProjectModal(false)}
+                  onClick={() => {
+                    setShowProjectModal(false);
+                    setEditingProjectId(null);
+                  }}
                 >
                   Cancel
                 </button>
 
                 <button type="submit" className="saveProfileBtn">
-                  Add Project
+                  {editingProjectId ? "Save Changes" : "Add Project"}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Education Modal */}
+      {showEducationModal && (
+        <div className="profileModalOverlay">
+          <div className="profileModal">
+            <div className="profileModalHeader">
+              <div>
+                <h2>
+                  {editingEducationId ? "Edit Education" : "Add Education"}
+                </h2>
+                <p>Enter your academic information.</p>
+              </div>
+
+              <button
+                className="closeModalBtn"
+                type="button"
+                onClick={() => {
+                  setShowEducationModal(false);
+                  setEditingEducationId(null);
+                }}
+              >
+                ×
+              </button>
+            </div>
+
+            <form className="profileEditForm" onSubmit={handleSaveEducation}>
+              <div className="profileFormGroup">
+                <label>Degree</label>
+                <input
+                  name="degree"
+                  value={newEducation.degree}
+                  onChange={handleEducationChange}
+                  placeholder="e.g. Bachelor's Degree in Computer Science"
+                  required
+                />
+              </div>
+
+              <div className="profileFormGroup">
+                <label>Institution</label>
+                <input
+                  name="institution"
+                  value={newEducation.institution}
+                  onChange={handleEducationChange}
+                  placeholder="University or institution name"
+                  required
+                />
+              </div>
+
+              <div className="profileFormGroup">
+                <label>Period</label>
+                <input
+                  name="period"
+                  value={newEducation.period}
+                  onChange={handleEducationChange}
+                  placeholder="e.g. 2023 – 2027"
+                  required
+                />
+              </div>
+
+              <div className="profileFormGroup">
+                <label>Description</label>
+                <textarea
+                  name="description"
+                  value={newEducation.description}
+                  onChange={handleEducationChange}
+                  rows="4"
+                  placeholder="Describe your studies and achievements..."
+                />
+              </div>
+
+              <div className="profileModalActions">
+                <button
+                  type="button"
+                  className="cancelModalBtn"
+                  onClick={() => {
+                    setShowEducationModal(false);
+                    setEditingEducationId(null);
+                  }}
+                >
+                  Cancel
+                </button>
+
+                <button type="submit" className="saveProfileBtn">
+                  {editingEducationId ? "Save Changes" : "Add Education"}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Experience Modal */}
+      {showExperienceModal && (
+        <div className="profileModalOverlay">
+          <div className="profileModal">
+            <div className="profileModalHeader">
+              <div>
+                <h2>
+                  {editingExperienceId ? "Edit Experience" : "Add Experience"}
+                </h2>
+                <p>Enter your professional experience.</p>
+              </div>
+
+              <button
+                className="closeModalBtn"
+                type="button"
+                onClick={() => {
+                  setShowExperienceModal(false);
+                  setEditingExperienceId(null);
+                }}
+              >
+                ×
+              </button>
+            </div>
+
+            <form className="profileEditForm" onSubmit={handleSaveExperience}>
+              <div className="profileFormGroup">
+                <label>Position</label>
+                <input
+                  name="position"
+                  value={newExperience.position}
+                  onChange={handleExperienceChange}
+                  placeholder="e.g. Frontend Developer Intern"
+                  required
+                />
+              </div>
+
+              <div className="profileFormGroup">
+                <label>Company</label>
+                <input
+                  name="company"
+                  value={newExperience.company}
+                  onChange={handleExperienceChange}
+                  placeholder="Company name"
+                  required
+                />
+              </div>
+
+              <div className="profileFormGroup">
+                <label>Period</label>
+                <input
+                  name="period"
+                  value={newExperience.period}
+                  onChange={handleExperienceChange}
+                  placeholder="e.g. June 2026 – August 2026"
+                  required
+                />
+              </div>
+
+              <div className="profileFormGroup">
+                <label>Description</label>
+                <textarea
+                  name="description"
+                  value={newExperience.description}
+                  onChange={handleExperienceChange}
+                  rows="4"
+                  placeholder="Describe your responsibilities..."
+                />
+              </div>
+
+              <div className="profileModalActions">
+                <button
+                  type="button"
+                  className="cancelModalBtn"
+                  onClick={() => {
+                    setShowExperienceModal(false);
+                    setEditingExperienceId(null);
+                  }}
+                >
+                  Cancel
+                </button>
+
+                <button type="submit" className="saveProfileBtn">
+                  {editingExperienceId ? "Save Changes" : "Add Experience"}
                 </button>
               </div>
             </form>

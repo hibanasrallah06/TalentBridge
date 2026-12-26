@@ -1,4 +1,62 @@
+
+import { useState, useEffect } from "react";
+
 function JobSeekerOverview({ onNavigate }) {
+  const [completion, setCompletion] = useState({
+    percentage: 0,
+    completed: 0,
+    total: 13,
+  });
+
+  useEffect(() => {
+    const calculateCompletion = () => {
+      const savedData = localStorage.getItem("jobSeekerProfileData");
+
+      if (!savedData) {
+        setCompletion({
+          percentage: 0,
+          completed: 0,
+          total: 13,
+        });
+        return;
+      }
+
+      const data = JSON.parse(savedData);
+
+      const { profile, education, experience, skills, projects, socialLinks, cvUploaded } = data;
+
+      const criteria = [
+        Boolean(profile.fullName.trim()),
+        Boolean(profile.jobTitle.trim()),
+        Boolean(profile.email.trim()),
+        Boolean(profile.phone.trim()),
+        Boolean(profile.location.trim()),
+        Boolean(profile.about.trim()),
+        Boolean(cvUploaded),
+        Boolean(socialLinks.linkedin.trim()),
+        Boolean(socialLinks.github.trim()),
+        education.length > 0,
+        experience.length > 0,
+        skills.length > 0,
+        projects.length > 0,
+      ];
+
+      const completed = criteria.filter(Boolean).length;
+
+      const percentage = Math.round(
+        (completed / criteria.length) * 100
+      );
+
+      setCompletion({
+        percentage,
+        completed,
+        total: criteria.length,
+      });
+    };
+
+    calculateCompletion();
+  }, []);
+
   const stats = [
     {
       title: "Applications Sent",
@@ -50,13 +108,19 @@ function JobSeekerOverview({ onNavigate }) {
               A complete profile helps companies understand your skills and
               experience.
             </p>
+            <small>
+              {completion.completed} of {completion.total} sections completed
+            </small>
           </div>
 
-          <span>75%</span>
+          <span>{completion.percentage}%</span>
         </div>
 
         <div className="profileProgress">
-          <div className="profileProgressFill"></div>
+          <div
+            className="profileProgressFill"
+            style={{ width: `${completion.percentage}%` }}
+          ></div>
         </div>
 
         <button

@@ -21,6 +21,120 @@ body {
 
 /* ************************************************************ */
 /* NAVBAR */
+/* LOGGED-IN NAVBAR USER */
+
+.navbarUser {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.navbarUserButton {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.navbarUserPhoto,
+.navbarUserInitial {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #ffc857;
+}
+
+.navbarUserInitial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffc857;
+  color: #191638;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.navbarUserName {
+  color: white;
+}
+
+.dropdownArrow {
+  font-size: 18px;
+  transition: transform 0.2s ease;
+}
+
+.dropdownArrow.open {
+  transform: rotate(180deg);
+}
+
+.navbarDropdown {
+  position: absolute;
+  top: calc(100% + 15px);
+  right: 0;
+  width: 230px;
+  background: white;
+  border-radius: 12px;
+  padding: 10px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+  z-index: 1000;
+}
+
+.dropdownUserInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px;
+  border-bottom: 1px solid #eeeeee;
+  margin-bottom: 6px;
+}
+
+.dropdownUserInfo strong {
+  color: #191638;
+  font-size: 15px;
+}
+
+.dropdownUserInfo span {
+  color: #888;
+  font-size: 12px;
+}
+
+.navbarDropdown button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: #191638;
+  text-align: left;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.navbarDropdown button:hover {
+  background: #f2f0ff;
+  color: #6854e8;
+}
+
+.navbarDropdown .dropdownLogout {
+  color: #d64545;
+  border-top: 1px solid #eeeeee;
+  border-radius: 0;
+  margin-top: 5px;
+}
+
+.navbarDropdown .dropdownLogout:hover {
+  background: #fff1f1;
+}
 
 .containerAll {
   position: relative;
@@ -831,6 +945,13 @@ body {
 /* **************************************************************************** */
 /* LOGIN PAGE */
 
+.loginError {
+  color: #dc3545;
+  font-size: 14px;
+  margin: 10px 0;
+  text-align: left;
+}
+
 .loginPage {
   min-height: 100vh;
   width: 100%;
@@ -1317,6 +1438,65 @@ body {
 
 
 /* Profile Picture Upload */
+
+/* Job Seeker Profile Photo */
+
+.profileAvatarContainer {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 25px 0;
+}
+
+.profileAvatar {
+  width: 100px;
+  height: 100px;
+  min-width: 100px;
+  border-radius: 50%;
+  background: #7770f5;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: 700;
+  overflow: hidden;
+}
+
+.profileAvatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profilePhotoActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Sidebar Profile Photo */
+
+.companySidebarAvatar {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 50%;
+  background: #ffc857;
+  color: #191638;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  overflow: hidden;
+}
+
+.companySidebarAvatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 
 .profilePictureInput {
   background: #faf9ff;
@@ -4192,7 +4372,7 @@ justify-content: space-between;
 
 .profilePageHeader {
   display: flex;
-  justify-content: space-between;
+  justify-content: end;
   align-items: center;
   gap: 20px;
   margin-bottom: 5px;
@@ -4452,6 +4632,7 @@ justify-content: space-between;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
+  margin: 4px;
 }
 
 .profileLinkBtn:hover {
@@ -4511,7 +4692,7 @@ justify-content: space-between;
   text-decoration: none;
   font-size: 12px;
   font-weight: 600;
-  margin-top: 15px;
+  margin: 4px;
 }
 
 .projectLink:hover {
@@ -4641,6 +4822,3624 @@ justify-content: space-between;
 .saveProfileBtn:hover {
   background: #7770f5;
 }
+
+/* Add Skill Form */
+.addSkillForm {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.addSkillForm input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+
+.addSkillForm input:focus {
+  border-color: #7770f5;
+}
+
+/* Skill Items */
+.skillItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.skillItem button {
+  border: none;
+  background: transparent;
+  color: #7770f5;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* JOB SEEKER APPLICATION */
+
+/* ============================= */
+/* JOB SEEKER APPLICATIONS */
+/* ============================= */
+
+.jobApplicationsPage {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.applicationsStats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.applicationStatCard {
+  background: white;
+  padding: 22px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
+}
+
+.applicationStatIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.applicationStatIcon.purple {
+  background: #efedff;
+  color: #7770f5;
+}
+
+.applicationStatIcon.orange {
+  background: #fff2df;
+  color: #e99a32;
+}
+
+.applicationStatIcon.green {
+  background: #e5f8ed;
+  color: #28a66a;
+}
+
+.applicationStatIcon.red {
+  background: #ffe9e9;
+  color: #e45b5b;
+}
+
+.applicationStatCard p {
+  color: #777;
+  font-size: 13px;
+  margin: 0 0 7px;
+}
+
+.applicationStatCard h2 {
+  color: #191638;
+  font-size: 25px;
+  margin: 0;
+}
+
+.applicationsTableSection {
+  background: white;
+  border-radius: 14px;
+  padding: 25px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
+}
+
+.applicationsTableHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.applicationsTableHeader h3 {
+  color: #191638;
+  font-size: 19px;
+  margin: 0 0 7px;
+}
+
+.applicationsTableHeader p {
+  color: #888;
+  font-size: 13px;
+  margin: 0;
+}
+
+.browseJobsBtn {
+  background: #191638;
+  color: white;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.browseJobsBtn:hover {
+  background: #7770f5;
+}
+
+.applicationsTableWrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.applicationsTable {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 750px;
+}
+
+.applicationsTable th {
+  color: #888;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 15px 12px;
+  border-bottom: 1px solid #eee;
+  white-space: nowrap;
+}
+
+.applicationsTable td {
+  color: #555;
+  font-size: 13px;
+  padding: 18px 12px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.applicationsTable td strong {
+  color: #191638;
+}
+
+.applicationStatus {
+  padding: 7px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.applicationStatus.underReview {
+  background: #fff2df;
+  color: #d58b24;
+}
+
+.applicationStatus.shortlisted {
+  background: #e5f8ed;
+  color: #23945b;
+}
+
+.applicationStatus.rejected {
+  background: #ffe9e9;
+  color: #d94d4d;
+}
+
+.applicationStatus.pending {
+  background: #efedff;
+  color: #7770f5;
+}
+
+.applicationActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.viewApplicationBtn,
+.withdrawApplicationBtn {
+  padding: 7px 11px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.viewApplicationBtn {
+  background: #efedff;
+  color: #7770f5;
+  border: none;
+}
+
+.withdrawApplicationBtn {
+  background: white;
+  color: #dc5555;
+  border: 1px solid #f0cccc;
+}
+
+.emptyApplications {
+  text-align: center;
+  padding: 55px 20px;
+}
+
+.emptyApplications h3 {
+  color: #191638;
+  margin-bottom: 10px;
+}
+
+.emptyApplications p {
+  color: #888;
+  margin-bottom: 20px;
+}
+
+/* JOB SEEKER PROFILE SAVED JOB SECTION */
+
+/* ================================
+   SAVED JOBS PAGE
+================================ */
+
+.savedJobsPage {
+  width: 100%;
+  padding: 10px 5px;
+}
+
+.savedJobsHeader {
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.savedJobsHeader h3 {
+  color: #191638;
+  font-size: 23px;
+  margin-bottom: 8px;
+}
+
+.savedJobsHeader p {
+  color: #777;
+  font-size: 14px;
+}
+
+.savedJobsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.savedJobCard {
+  background: white;
+  border: 1px solid #e9e8f1;
+  border-radius: 15px;
+  padding: 23px;
+  box-shadow: 0 4px 15px rgba(25, 22, 56, 0.04);
+  transition: 0.25s ease;
+}
+
+.savedJobCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(25, 22, 56, 0.09);
+  border-color: #d8d3ff;
+}
+
+.savedJobCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.savedJobCompanyIcon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: #eeecff;
+  color: #6854e8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.removeSavedJobIcon {
+  border: none;
+  background: #fff0f0;
+  color: #e05252;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 19px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.removeSavedJobIcon:hover {
+  background: #e05252;
+  color: white;
+}
+
+.savedJobCard h3 {
+  color: #191638;
+  font-size: 19px;
+  margin-bottom: 7px;
+}
+
+.savedJobCompany {
+  color: #6854e8;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 17px;
+}
+
+.savedJobDetails {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.savedJobDetails span {
+  background: #f6f5fb;
+  color: #666;
+  padding: 7px 10px;
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+.savedJobCardFooter {
+  display: flex;
+  gap: 10px;
+  border-top: 1px solid #eeeef3;
+  padding-top: 17px;
+}
+
+.viewSavedJobBtn,
+.removeSavedJobBtn {
+  flex: 1;
+  padding: 11px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.viewSavedJobBtn {
+  background: #191638;
+  color: white;
+  border: 1px solid #191638;
+}
+
+.viewSavedJobBtn:hover {
+  background: #6854e8;
+  border-color: #6854e8;
+}
+
+.removeSavedJobBtn {
+  background: white;
+  color: #e05252;
+  border: 1px solid #e5bcbc;
+}
+
+.removeSavedJobBtn:hover {
+  background: #fff0f0;
+}
+
+.emptySavedJobs {
+  background: white;
+  border: 1px dashed #d9d5ed;
+  border-radius: 15px;
+  padding: 65px 20px;
+  text-align: center;
+}
+
+.emptySavedJobsIcon {
+  font-size: 48px;
+  color: #6854e8;
+  margin-bottom: 15px;
+}
+
+.emptySavedJobs h3 {
+  color: #191638;
+  font-size: 21px;
+  margin-bottom: 10px;
+}
+
+.emptySavedJobs p {
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 22px;
+  line-height: 1.6;
+  max-width: 420px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* SAVE JOB BUTTON IN BROWSE JOBS */
+
+.saveJobBtn {
+  background: #eeecff;
+  color: #6854e8;
+  border: 1px solid #d8d3ff;
+  padding: 11px 15px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.saveJobBtn:hover {
+  background: #6854e8;
+  color: white;
+  border-color: #6854e8;
+}
+
+
+/* =================================
+   JOB SEEKER MEETING REQUESTS
+================================= */
+
+.jobSeekerMeetingsPage {
+  width: 100%;
+  padding: 10px 5px;
+}
+
+.meetingsPageHeader {
+  margin-bottom: 25px;
+}
+
+.meetingsPageHeader h3 {
+  color: #191638;
+  font-size: 23px;
+  margin-bottom: 8px;
+}
+
+.meetingsPageHeader p {
+  color: #777;
+  font-size: 14px;
+}
+
+.meetingsStats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.meetingStatCard {
+  background: white;
+  border: 1px solid #e9e8f1;
+  border-radius: 13px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 4px 15px rgba(25, 22, 56, 0.04);
+}
+
+.meetingStatIcon {
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  background: #eeecff;
+  color: #6854e8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+  flex-shrink: 0;
+}
+
+.pendingMeetingIcon {
+  background: #fff5df;
+  color: #d99a20;
+}
+
+.acceptedMeetingIcon {
+  background: #e8f8ef;
+  color: #249b5b;
+}
+
+.rejectedMeetingIcon {
+  background: #fff0f0;
+  color: #dc5555;
+}
+
+.meetingStatCard h3 {
+  color: #191638;
+  font-size: 23px;
+  margin-bottom: 4px;
+}
+
+.meetingStatCard p {
+  color: #888;
+  font-size: 12px;
+}
+
+.meetingsListSection {
+  background: white;
+  border: 1px solid #e9e8f1;
+  border-radius: 15px;
+  padding: 25px;
+}
+
+.meetingsListHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.meetingsListHeader h3 {
+  color: #191638;
+  font-size: 19px;
+}
+
+.meetingsListHeader span {
+  color: #777;
+  font-size: 13px;
+}
+
+.meetingsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.meetingCard {
+  border: 1px solid #eae8f2;
+  border-radius: 13px;
+  padding: 21px;
+  transition: 0.25s ease;
+}
+
+.meetingCard:hover {
+  border-color: #c9c2ff;
+  box-shadow: 0 6px 18px rgba(25, 22, 56, 0.06);
+}
+
+.meetingCardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.meetingCompanyIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  background: #eeecff;
+  color: #6854e8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.meetingStatus {
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.meetingStatus.pending {
+  background: #fff5df;
+  color: #b98216;
+}
+
+.meetingStatus.accepted {
+  background: #e8f8ef;
+  color: #249b5b;
+}
+
+.meetingStatus.rejected {
+  background: #fff0f0;
+  color: #dc5555;
+}
+
+.meetingCard h3 {
+  color: #191638;
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.meetingCompanyName {
+  color: #6854e8;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.meetingDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-bottom: 18px;
+}
+
+.meetingDetails p {
+  color: #666;
+  font-size: 13px;
+}
+
+.meetingDetails span {
+  margin-right: 8px;
+}
+
+.meetingMessage {
+  background: #f8f7fc;
+  border-radius: 9px;
+  padding: 13px;
+  margin-bottom: 18px;
+}
+
+.meetingMessage p {
+  color: #777;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.meetingActions {
+  display: flex;
+  gap: 10px;
+}
+
+.acceptMeetingBtn,
+.rejectMeetingBtn {
+  flex: 1;
+  padding: 11px 8px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.acceptMeetingBtn {
+  background: #191638;
+  color: white;
+  border: 1px solid #191638;
+}
+
+.acceptMeetingBtn:hover {
+  background: #6854e8;
+  border-color: #6854e8;
+}
+
+.rejectMeetingBtn {
+  background: white;
+  color: #dc5555;
+  border: 1px solid #e7c5c5;
+}
+
+.rejectMeetingBtn:hover {
+  background: #fff0f0;
+}
+
+.meetingResponseMessage {
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.acceptedResponse {
+  background: #e8f8ef;
+  color: #249b5b;
+}
+
+.rejectedResponse {
+  background: #fff0f0;
+  color: #dc5555;
+}
+
+.emptyMeetings {
+  text-align: center;
+  padding: 55px 20px;
+}
+
+.emptyMeetingsIcon {
+  font-size: 45px;
+  margin-bottom: 15px;
+}
+
+.emptyMeetings h3 {
+  color: #191638;
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.emptyMeetings p {
+  color: #888;
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+/* ==============================
+   ADMIN DASHBOARD
+============================== */
+
+.adminDashboard .dashboardMenuItem {
+  font-size: 14px;
+}
+
+.adminAvatar {
+  background: #ffc857 !important;
+  color: #191638 !important;
+}
+
+.adminOverview {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.adminStatsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.adminStatCard {
+  background: white;
+  border-radius: 14px;
+  padding: 23px;
+  box-shadow: 0 3px 15px rgba(25, 22, 56, 0.04);
+}
+
+.adminStatTop {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.adminStatIcon {
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 23px;
+}
+
+.adminStatIcon.purple {
+  background: #eeebff;
+  color: #7770f5;
+}
+
+.adminStatIcon.blue {
+  background: #e7f1ff;
+  color: #3984d6;
+}
+
+.adminStatIcon.yellow {
+  background: #fff5dc;
+  color: #e4a92e;
+}
+
+.adminStatIcon.green {
+  background: #e4f8ee;
+  color: #36a56b;
+}
+
+.adminStatCard h2 {
+  font-size: 30px;
+  color: #191638;
+  margin: 0 0 5px;
+}
+
+.adminStatCard h4 {
+  font-size: 15px;
+  color: #191638;
+  margin: 0 0 7px;
+}
+
+.adminStatCard p {
+  font-size: 12px;
+  color: #92929e;
+  margin: 0;
+}
+
+.adminOverviewGrid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 22px;
+}
+
+.adminPanel {
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 3px 15px rgba(25, 22, 56, 0.04);
+}
+
+.adminPanelHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.adminPanelHeader h3 {
+  color: #191638;
+  font-size: 18px;
+  margin: 0 0 7px;
+}
+
+.adminPanelHeader p {
+  color: #92929e;
+  font-size: 13px;
+  margin: 0;
+}
+
+.adminActivityList {
+  display: flex;
+  flex-direction: column;
+}
+
+.adminActivityItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid #f0eff5;
+}
+
+.adminActivityItem:last-child {
+  border-bottom: none;
+}
+
+.adminActivityDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #7770f5;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+.adminActivityInfo {
+  flex: 1;
+}
+
+.adminActivityInfo h4 {
+  font-size: 14px;
+  color: #191638;
+  margin: 0 0 5px;
+}
+
+.adminActivityInfo p {
+  font-size: 12px;
+  color: #858592;
+  margin: 0 0 6px;
+}
+
+.adminActivityInfo span {
+  font-size: 11px;
+  color: #a1a1ab;
+}
+
+.adminActivityStatus {
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.adminActivityStatus.pending {
+  background: #fff4dc;
+  color: #bd851c;
+}
+
+.adminActivityStatus.published,
+.adminActivityStatus.active {
+  background: #e6f7ed;
+  color: #26965a;
+}
+
+.pendingCount {
+  background: #fff0d1;
+  color: #bd851c;
+  padding: 7px 11px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.pendingCompany {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 17px 0;
+  border-bottom: 1px solid #f0eff5;
+}
+
+.pendingCompanyIcon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #eeebff;
+  color: #7770f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 17px;
+}
+
+.pendingCompany h4 {
+  color: #191638;
+  font-size: 14px;
+  margin: 0 0 5px;
+}
+
+.pendingCompany p {
+  color: #92929e;
+  font-size: 12px;
+  margin: 0;
+}
+
+.pendingApprovalNote {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #fff8e9;
+  padding: 13px;
+  border-radius: 9px;
+  margin-top: 20px;
+}
+
+.pendingApprovalNote span {
+  color: #bd851c;
+  font-weight: 700;
+}
+
+.pendingApprovalNote p {
+  color: #80672e;
+  font-size: 12px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.adminComingSoon {
+  background: white;
+  border-radius: 14px;
+  padding: 30px;
+  color: #191638;
+}
+
+.adminComingSoon p {
+  color: #858592;
+}
+
+
+/* ===== ADMIN COMPANY MANAGEMENT ===== */
+
+.companyManagement {
+  width: 100%;
+}
+
+.adminCompanyStats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.adminCompanyStat {
+  background: #fff;
+  padding: 22px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 3px 15px rgba(25, 22, 56, 0.04);
+}
+
+.adminCompanyStat h3 {
+  font-size: 25px;
+  color: #191638;
+  margin: 0 0 5px;
+}
+
+.adminCompanyStat p {
+  color: #858397;
+  font-size: 12px;
+  margin: 0;
+}
+
+.statIcon {
+  width: 43px;
+  height: 43px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+  font-weight: bold;
+}
+
+.statIcon.purple {
+  background: #eeeaff;
+  color: #7770f5;
+}
+
+.statIcon.yellow {
+  background: #fff5dc;
+  color: #e5a91e;
+}
+
+.statIcon.green {
+  background: #e4f7ed;
+  color: #269b62;
+}
+
+.statIcon.red {
+  background: #ffe9e9;
+  color: #df5555;
+}
+
+.adminCompanyTableContainer {
+  background: white;
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 3px 15px rgba(25, 22, 56, 0.04);
+}
+
+.adminCompanyTableHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.adminCompanyTableHeader h2 {
+  color: #191638;
+  font-size: 19px;
+  margin: 0 0 7px;
+}
+
+.adminCompanyTableHeader p {
+  color: #9290a3;
+  font-size: 13px;
+  margin: 0;
+}
+
+.companyCount {
+  background: #f0eeff;
+  color: #6854e8;
+  padding: 9px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.adminCompanyFilters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.adminCompanySearch {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f8f8fc;
+  border: 1px solid #e9e8f0;
+  border-radius: 9px;
+  padding: 0 13px;
+}
+
+.adminCompanySearch span {
+  font-size: 23px;
+  color: #7770f5;
+}
+
+.adminCompanySearch input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 12px 0;
+  font-size: 13px;
+}
+
+.adminCompanyFilters select {
+  min-width: 160px;
+  padding: 0 12px;
+  border: 1px solid #e9e8f0;
+  border-radius: 9px;
+  background: #f8f8fc;
+  color: #191638;
+  outline: none;
+  cursor: pointer;
+}
+
+.adminCompanyTableWrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.adminCompanyTable {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.adminCompanyTable th {
+  background: #f8f8fc;
+  color: #858397;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 15px 12px;
+}
+
+.adminCompanyTable td {
+  padding: 16px 12px;
+  border-bottom: 1px solid #f0eff5;
+  color: #626176;
+  font-size: 12px;
+}
+
+.adminCompanyIdentity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.adminCompanyAvatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #eeeaff;
+  color: #7770f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.adminCompanyIdentity strong {
+  color: #191638;
+  font-size: 12px;
+}
+
+.adminCompanyIdentity p {
+  color: #9694a5;
+  font-size: 10px;
+  margin: 4px 0 0;
+}
+
+.companyStatus {
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.companyStatus.pending {
+  background: #fff4d9;
+  color: #c58b12;
+}
+
+.companyStatus.approved {
+  background: #e5f7ed;
+  color: #269b62;
+}
+
+.companyStatus.suspended {
+  background: #ffe8e8;
+  color: #d64d4d;
+}
+
+.companyActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.companyActions button {
+  border: none;
+  border-radius: 6px;
+  padding: 7px 9px;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.approveCompany,
+.activateCompany {
+  background: #e5f7ed;
+  color: #269b62;
+}
+
+.rejectCompany,
+.suspendCompany {
+  background: #fff4d9;
+  color: #bd891c;
+}
+
+.deleteCompany {
+  background: #ffe8e8;
+  color: #d64d4d;
+}
+
+.companyActions button:hover {
+  filter: brightness(0.95);
+  transform: translateY(-1px);
+}
+
+.adminCompanyEmpty {
+  text-align: center;
+  padding: 45px 15px;
+}
+
+.adminCompanyEmpty span {
+  font-size: 30px;
+  color: #7770f5;
+}
+
+.adminCompanyEmpty h3 {
+  color: #191638;
+  margin: 10px 0;
+}
+
+.adminCompanyEmpty p {
+  color: #9290a3;
+  font-size: 13px;
+}
+
+
+/* ===== ADMIN JOB SEEKER MANAGEMENT ===== */
+
+.jobSeekerManagement {
+  width: 100%;
+}
+
+.adminJobSeekerStats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.adminJobSeekerStat {
+  background: #fff;
+  padding: 22px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 3px 15px rgba(25, 22, 56, 0.04);
+}
+
+.adminJobSeekerStat h3 {
+  font-size: 25px;
+  color: #191638;
+  margin: 0 0 5px;
+}
+
+.adminJobSeekerStat p {
+  color: #858397;
+  font-size: 12px;
+  margin: 0;
+}
+
+.jobSeekerStatIcon {
+  width: 43px;
+  height: 43px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+  font-weight: bold;
+}
+
+.jobSeekerStatIcon.purple {
+  background: #eeeaff;
+  color: #7770f5;
+}
+
+.jobSeekerStatIcon.green {
+  background: #e5f7ed;
+  color: #269b62;
+}
+
+.jobSeekerStatIcon.yellow {
+  background: #fff4d9;
+  color: #c58b12;
+}
+
+.jobSeekerStatIcon.red {
+  background: #ffe8e8;
+  color: #d64d4d;
+}
+
+.adminJobSeekerTableContainer {
+  background: white;
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 3px 15px rgba(25, 22, 56, 0.04);
+}
+
+.adminJobSeekerHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.adminJobSeekerHeader h2 {
+  color: #191638;
+  font-size: 19px;
+  margin: 0 0 7px;
+}
+
+.adminJobSeekerHeader p {
+  color: #9290a3;
+  font-size: 13px;
+  margin: 0;
+}
+
+.jobSeekerCount {
+  background: #f0eeff;
+  color: #6854e8;
+  padding: 9px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.adminJobSeekerFilters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.adminJobSeekerSearch {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f8f8fc;
+  border: 1px solid #e9e8f0;
+  border-radius: 9px;
+  padding: 0 13px;
+}
+
+.adminJobSeekerSearch span {
+  font-size: 23px;
+  color: #7770f5;
+}
+
+.adminJobSeekerSearch input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 12px 0;
+  font-size: 13px;
+}
+
+.adminJobSeekerFilters select {
+  min-width: 160px;
+  padding: 0 12px;
+  border: 1px solid #e9e8f0;
+  border-radius: 9px;
+  background: #f8f8fc;
+  color: #191638;
+  outline: none;
+  cursor: pointer;
+}
+
+.adminJobSeekerTableWrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.adminJobSeekerTable {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.adminJobSeekerTable th {
+  background: #f8f8fc;
+  color: #858397;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 15px 12px;
+}
+
+.adminJobSeekerTable td {
+  padding: 16px 12px;
+  border-bottom: 1px solid #f0eff5;
+  color: #626176;
+  font-size: 12px;
+}
+
+.adminJobSeekerIdentity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.adminJobSeekerAvatar,
+.jobSeekerModalAvatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #eeeaff;
+  color: #7770f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.adminJobSeekerIdentity strong {
+  color: #191638;
+  font-size: 12px;
+}
+
+.adminJobSeekerIdentity p {
+  color: #9694a5;
+  font-size: 10px;
+  margin: 4px 0 0;
+}
+
+.jobSeekerStatus {
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.jobSeekerStatus.active {
+  background: #e5f7ed;
+  color: #269b62;
+}
+
+.jobSeekerStatus.pending {
+  background: #fff4d9;
+  color: #c58b12;
+}
+
+.jobSeekerStatus.suspended {
+  background: #ffe8e8;
+  color: #d64d4d;
+}
+
+.jobSeekerActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.jobSeekerActions button {
+  border: none;
+  border-radius: 6px;
+  padding: 7px 9px;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.viewJobSeeker {
+  background: #eeeaff;
+  color: #6854e8;
+}
+
+.activateJobSeeker {
+  background: #e5f7ed;
+  color: #269b62;
+}
+
+.suspendJobSeeker {
+  background: #fff4d9;
+  color: #bd891c;
+}
+
+.deleteJobSeeker {
+  background: #ffe8e8;
+  color: #d64d4d;
+}
+
+.jobSeekerActions button:hover {
+  filter: brightness(0.95);
+  transform: translateY(-1px);
+}
+
+.adminJobSeekerEmpty {
+  text-align: center;
+  padding: 45px 15px;
+}
+
+.adminJobSeekerEmpty span {
+  font-size: 30px;
+  color: #7770f5;
+}
+
+.adminJobSeekerEmpty h3 {
+  color: #191638;
+  margin: 10px 0;
+}
+
+.adminJobSeekerEmpty p {
+  color: #9290a3;
+  font-size: 13px;
+}
+
+/* Job Seeker Details Modal */
+
+.jobSeekerModalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(25, 22, 56, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.jobSeekerDetailsModal {
+  background: white;
+  width: 100%;
+  max-width: 450px;
+  padding: 30px;
+  border-radius: 18px;
+  position: relative;
+  text-align: center;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+}
+
+.closeJobSeekerModal {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+  border: none;
+  background: #f3f2f8;
+  color: #7770f5;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.jobSeekerModalAvatar {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 15px;
+  border-radius: 18px;
+  font-size: 24px;
+}
+
+.jobSeekerDetailsModal h2 {
+  color: #191638;
+  font-size: 21px;
+  margin: 0 0 6px;
+}
+
+.jobSeekerModalEmail {
+  color: #9290a3;
+  font-size: 13px;
+  margin: 0 0 25px;
+}
+
+.jobSeekerModalDetails {
+  text-align: left;
+  background: #f8f8fc;
+  border-radius: 12px;
+  padding: 15px;
+}
+
+.jobSeekerModalDetails div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eae9f1;
+}
+
+.jobSeekerModalDetails div:last-child {
+  border-bottom: none;
+}
+
+.jobSeekerModalDetails span {
+  color: #9290a3;
+  font-size: 11px;
+}
+
+.jobSeekerModalDetails strong {
+  color: #191638;
+  font-size: 13px;
+}
+
+.closeDetailsButton {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  background: #7770f5;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+
+/* ===== ADMIN JOB MANAGEMENT ===== */
+
+.adminJobManagement {
+  width: 100%;
+}
+
+.adminJobStats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.adminJobStat {
+  background: white;
+  padding: 22px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 3px 15px rgba(25, 22, 56, 0.04);
+}
+
+.adminJobStat h3 {
+  font-size: 25px;
+  color: #191638;
+  margin: 0 0 5px;
+}
+
+.adminJobStat p {
+  color: #858397;
+  font-size: 12px;
+  margin: 0;
+}
+
+.adminJobStatIcon {
+  width: 43px;
+  height: 43px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+  font-weight: bold;
+}
+
+.adminJobStatIcon.purple {
+  background: #eeeaff;
+  color: #7770f5;
+}
+
+.adminJobStatIcon.yellow {
+  background: #fff4d9;
+  color: #c58b12;
+}
+
+.adminJobStatIcon.green {
+  background: #e5f7ed;
+  color: #269b62;
+}
+
+.adminJobStatIcon.red {
+  background: #ffe8e8;
+  color: #d64d4d;
+}
+
+.adminJobTableContainer {
+  background: white;
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 3px 15px rgba(25, 22, 56, 0.04);
+}
+
+.adminJobHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.adminJobHeader h2 {
+  color: #191638;
+  font-size: 19px;
+  margin: 0 0 7px;
+}
+
+.adminJobHeader p {
+  color: #9290a3;
+  font-size: 13px;
+  margin: 0;
+}
+
+.adminJobCount {
+  background: #f0eeff;
+  color: #6854e8;
+  padding: 9px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.adminJobFilters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.adminJobSearch {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f8f8fc;
+  border: 1px solid #e9e8f0;
+  border-radius: 9px;
+  padding: 0 13px;
+}
+
+.adminJobSearch span {
+  font-size: 23px;
+  color: #7770f5;
+}
+
+.adminJobSearch input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 12px 0;
+  font-size: 13px;
+}
+
+.adminJobFilters select {
+  min-width: 160px;
+  padding: 0 12px;
+  border: 1px solid #e9e8f0;
+  border-radius: 9px;
+  background: #f8f8fc;
+  color: #191638;
+  outline: none;
+  cursor: pointer;
+}
+
+.adminJobTableWrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.adminJobTable {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.adminJobTable th {
+  background: #f8f8fc;
+  color: #858397;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 15px 12px;
+}
+
+.adminJobTable td {
+  padding: 16px 12px;
+  border-bottom: 1px solid #f0eff5;
+  color: #626176;
+  font-size: 12px;
+}
+
+.adminJobTitle {
+  color: #191638;
+  font-size: 12px;
+}
+
+.adminJobType {
+  color: #9694a5;
+  font-size: 10px;
+  margin: 4px 0 0;
+}
+
+.adminJobStatus {
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.adminJobStatus.pending {
+  background: #fff4d9;
+  color: #c58b12;
+}
+
+.adminJobStatus.published {
+  background: #e5f7ed;
+  color: #269b62;
+}
+
+.adminJobStatus.rejected {
+  background: #ffe8e8;
+  color: #d64d4d;
+}
+
+.adminJobStatus.closed {
+  background: #eeeef2;
+  color: #777;
+}
+
+.adminJobActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.adminJobActions button {
+  border: none;
+  border-radius: 6px;
+  padding: 7px 9px;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.viewAdminJob {
+  background: #eeeaff;
+  color: #6854e8;
+}
+
+.approveAdminJob {
+  background: #e5f7ed;
+  color: #269b62;
+}
+
+.rejectAdminJob,
+.closeAdminJob {
+  background: #fff4d9;
+  color: #bd891c;
+}
+
+.deleteAdminJob {
+  background: #ffe8e8;
+  color: #d64d4d;
+}
+
+.adminJobActions button:hover {
+  filter: brightness(0.95);
+  transform: translateY(-1px);
+}
+
+.adminJobEmpty {
+  text-align: center;
+  padding: 45px 15px;
+}
+
+.adminJobEmpty span {
+  font-size: 30px;
+  color: #7770f5;
+}
+
+.adminJobEmpty h3 {
+  color: #191638;
+  margin: 10px 0;
+}
+
+.adminJobEmpty p {
+  color: #9290a3;
+  font-size: 13px;
+}
+
+/* Job Details Modal */
+
+.adminJobModalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(25, 22, 56, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.adminJobDetailsModal {
+  background: white;
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 30px;
+  border-radius: 18px;
+  position: relative;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+}
+
+.closeAdminJobModal {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+  border: none;
+  background: #f3f2f8;
+  color: #7770f5;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.adminJobModalLabel {
+  color: #7770f5;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.adminJobDetailsModal h2 {
+  color: #191638;
+  font-size: 22px;
+  margin: 12px 0 5px;
+}
+
+.adminJobModalCompany {
+  color: #9290a3;
+  font-size: 13px;
+  margin-bottom: 22px;
+}
+
+.adminJobModalDetails {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  background: #f8f8fc;
+  border-radius: 12px;
+  padding: 17px;
+}
+
+.adminJobModalDetails div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.adminJobModalDetails span {
+  color: #9290a3;
+  font-size: 11px;
+}
+
+.adminJobModalDetails strong {
+  color: #191638;
+  font-size: 12px;
+}
+
+.adminJobDescription {
+  margin-top: 22px;
+}
+
+.adminJobDescription h3 {
+  color: #191638;
+  font-size: 15px;
+  margin-bottom: 9px;
+}
+
+.adminJobDescription p {
+  color: #777689;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.closeAdminJobDetails {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  background: #7770f5;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+
+/* ===== ADMIN APPLICATION MANAGEMENT ===== */
+
+.adminApplicationManagement {
+  width: 100%;
+}
+
+.adminApplicationStats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.adminApplicationStat {
+  background: white;
+  padding: 22px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 3px 15px rgba(25, 22, 56, 0.04);
+}
+
+.adminApplicationStat h3 {
+  font-size: 25px;
+  color: #191638;
+  margin: 0 0 5px;
+}
+
+.adminApplicationStat p {
+  color: #858397;
+  font-size: 12px;
+  margin: 0;
+}
+
+.applicationStatIcon {
+  width: 43px;
+  height: 43px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+  font-weight: bold;
+}
+
+.applicationStatIcon.purple {
+  background: #eeeaff;
+  color: #7770f5;
+}
+
+.applicationStatIcon.yellow {
+  background: #fff4d9;
+  color: #c58b12;
+}
+
+.applicationStatIcon.blue {
+  background: #e9efff;
+  color: #5277db;
+}
+
+.applicationStatIcon.green {
+  background: #e5f7ed;
+  color: #269b62;
+}
+
+.adminApplicationTableContainer {
+  background: white;
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 3px 15px rgba(25, 22, 56, 0.04);
+}
+
+.adminApplicationHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.adminApplicationHeader h2 {
+  color: #191638;
+  font-size: 19px;
+  margin: 0 0 7px;
+}
+
+.adminApplicationHeader p {
+  color: #9290a3;
+  font-size: 13px;
+  margin: 0;
+}
+
+.adminApplicationCount {
+  background: #f0eeff;
+  color: #6854e8;
+  padding: 9px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.adminApplicationFilters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.adminApplicationSearch {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f8f8fc;
+  border: 1px solid #e9e8f0;
+  border-radius: 9px;
+  padding: 0 13px;
+}
+
+.adminApplicationSearch span {
+  font-size: 23px;
+  color: #7770f5;
+}
+
+.adminApplicationSearch input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 12px 0;
+  font-size: 13px;
+}
+
+.adminApplicationFilters select {
+  min-width: 160px;
+  padding: 0 12px;
+  border: 1px solid #e9e8f0;
+  border-radius: 9px;
+  background: #f8f8fc;
+  color: #191638;
+  outline: none;
+  cursor: pointer;
+}
+
+.adminApplicationTableWrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.adminApplicationTable {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.adminApplicationTable th {
+  background: #f8f8fc;
+  color: #858397;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 15px 12px;
+}
+
+.adminApplicationTable td {
+  padding: 16px 12px;
+  border-bottom: 1px solid #f0eff5;
+  color: #626176;
+  font-size: 12px;
+}
+
+.adminApplicationIdentity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.adminApplicationAvatar,
+.applicationModalAvatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #eeeaff;
+  color: #7770f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.adminApplicationIdentity strong {
+  color: #191638;
+  font-size: 12px;
+}
+
+.adminApplicationIdentity p {
+  color: #9694a5;
+  font-size: 10px;
+  margin: 4px 0 0;
+}
+
+.adminApplicationJob {
+  color: #191638;
+  font-size: 12px;
+}
+
+.applicationStatus {
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.applicationStatus.pending,
+.applicationStatus.under-review {
+  background: #fff4d9;
+  color: #c58b12;
+}
+
+.applicationStatus.shortlisted {
+  background: #e9efff;
+  color: #5277db;
+}
+
+.applicationStatus.rejected {
+  background: #ffe8e8;
+  color: #d64d4d;
+}
+
+.applicationStatus.hired {
+  background: #e5f7ed;
+  color: #269b62;
+}
+
+.adminApplicationActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.adminApplicationActions button {
+  border: none;
+  border-radius: 6px;
+  padding: 7px 9px;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.viewApplication {
+  background: #eeeaff;
+  color: #6854e8;
+}
+
+.deleteApplication {
+  background: #ffe8e8;
+  color: #d64d4d;
+}
+
+.adminApplicationActions button:hover {
+  filter: brightness(0.95);
+  transform: translateY(-1px);
+}
+
+.adminApplicationEmpty {
+  text-align: center;
+  padding: 45px 15px;
+}
+
+.adminApplicationEmpty span {
+  font-size: 30px;
+  color: #7770f5;
+}
+
+.adminApplicationEmpty h3 {
+  color: #191638;
+  margin: 10px 0;
+}
+
+.adminApplicationEmpty p {
+  color: #9290a3;
+  font-size: 13px;
+}
+
+/* Application Details Modal */
+
+.adminApplicationModalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(25, 22, 56, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.adminApplicationModal {
+  background: white;
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 30px;
+  border-radius: 18px;
+  position: relative;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+}
+
+.closeApplicationModal {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+  border: none;
+  background: #f3f2f8;
+  color: #7770f5;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.applicationModalLabel {
+  color: #7770f5;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.applicationModalProfile {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 20px 0;
+}
+
+.applicationModalAvatar {
+  width: 55px;
+  height: 55px;
+  border-radius: 15px;
+  font-size: 21px;
+}
+
+.applicationModalProfile h2 {
+  color: #191638;
+  font-size: 19px;
+  margin: 0 0 5px;
+}
+
+.applicationModalProfile p {
+  color: #9290a3;
+  font-size: 12px;
+  margin: 0;
+}
+
+.applicationModalDetails {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  background: #f8f8fc;
+  border-radius: 12px;
+  padding: 17px;
+}
+
+.applicationModalDetails div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.applicationModalDetails span {
+  color: #9290a3;
+  font-size: 11px;
+}
+
+.applicationModalDetails strong {
+  color: #191638;
+  font-size: 12px;
+}
+
+.applicationCoverLetter {
+  margin-top: 22px;
+}
+
+.applicationCoverLetter h3 {
+  color: #191638;
+  font-size: 15px;
+  margin-bottom: 9px;
+}
+
+.applicationCoverLetter p {
+  color: #777689;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.applicationStatusActions {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 22px;
+}
+
+.applicationStatusActions label {
+  color: #191638;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.applicationStatusActions select {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #e9e8f0;
+  border-radius: 9px;
+  background: #f8f8fc;
+  color: #191638;
+  outline: none;
+}
+
+.closeApplicationDetails {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  background: #7770f5;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ================================
+   ADMIN MEETING MANAGEMENT
+================================ */
+
+.adminMeetingManagement {
+  width: 100%;
+}
+
+.adminMeetingStats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.adminMeetingStat {
+  background: white;
+  border: 1px solid #eeeef4;
+  border-radius: 14px;
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.adminMeetingStat p {
+  color: #858398;
+  font-size: 13px;
+  margin: 0 0 7px;
+}
+
+.adminMeetingStat h2 {
+  color: #191638;
+  font-size: 25px;
+  margin: 0;
+}
+
+.adminMeetingToolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.adminMeetingSearch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  border: 1px solid #e8e7ef;
+  border-radius: 9px;
+  padding: 0 15px;
+  flex: 1;
+  max-width: 480px;
+  height: 45px;
+}
+
+.adminMeetingSearch span {
+  font-size: 23px;
+  color: #858398;
+}
+
+.adminMeetingSearch input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 13px;
+  color: #191638;
+  background: transparent;
+}
+
+.adminMeetingToolbar select {
+  height: 45px;
+  padding: 0 15px;
+  border: 1px solid #e8e7ef;
+  border-radius: 9px;
+  background: white;
+  color: #191638;
+  outline: none;
+  cursor: pointer;
+}
+
+.adminMeetingTableContainer {
+  background: white;
+  border: 1px solid #eeeef4;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.adminMeetingTableHeader {
+  padding: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.adminMeetingTableHeader h2 {
+  font-size: 18px;
+  color: #191638;
+  margin: 0 0 6px;
+}
+
+.adminMeetingTableHeader p {
+  font-size: 12px;
+  color: #858398;
+  margin: 0;
+}
+
+.adminMeetingTableHeader > span {
+  color: #7770f5;
+  background: #f0efff;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.adminMeetingTableScroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.adminMeetingTable {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 900px;
+}
+
+.adminMeetingTable thead {
+  background: #f8f8fc;
+}
+
+.adminMeetingTable th {
+  padding: 14px 18px;
+  color: #858398;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.adminMeetingTable td {
+  padding: 16px 18px;
+  border-top: 1px solid #f0eff5;
+  color: #191638;
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+.meetingCandidate,
+.meetingCompany,
+.meetingDate {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.meetingCandidate {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.meetingCandidateAvatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #eeedff;
+  color: #7770f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.meetingCandidate strong,
+.meetingCompany strong,
+.meetingDate strong {
+  color: #191638;
+  font-size: 12px;
+}
+
+.meetingCandidate span,
+.meetingCompany span,
+.meetingDate span {
+  color: #9290a2;
+  font-size: 11px;
+}
+
+.meetingType {
+  background: #f1f0ff;
+  color: #6854e8;
+  border-radius: 20px;
+  padding: 6px 10px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.meetingStatus {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.meetingStatus.pending {
+  background: #fff5df;
+  color: #c58b19;
+}
+
+.meetingStatus.confirmed {
+  background: #eaf2ff;
+  color: #3976cf;
+}
+
+.meetingStatus.completed {
+  background: #e7f8ef;
+  color: #26965a;
+}
+
+.meetingStatus.cancelled {
+  background: #ffeded;
+  color: #d64e4e;
+}
+
+.meetingActions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.meetingActions button,
+.adminMeetingModalActions button {
+  border: none;
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+  white-space: nowrap;
+}
+
+.meetingViewBtn {
+  background: #f0efff;
+  color: #6854e8;
+}
+
+.meetingConfirmBtn {
+  background: #e7f8ef;
+  color: #26965a;
+}
+
+.meetingCompleteBtn {
+  background: #eaf2ff;
+  color: #3976cf;
+}
+
+.meetingCancelBtn {
+  background: #fff3e7;
+  color: #c47a2c;
+}
+
+.meetingDeleteBtn {
+  background: #ffeded;
+  color: #d64e4e;
+}
+
+.meetingActions button:hover,
+.adminMeetingModalActions button:hover {
+  opacity: 0.8;
+}
+
+.meetingEmpty {
+  text-align: center !important;
+  padding: 35px !important;
+  color: #858398 !important;
+}
+
+/* Meeting Details Modal */
+
+.adminMeetingModalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(25, 22, 56, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 2000;
+}
+
+.adminMeetingModal {
+  background: white;
+  width: 100%;
+  max-width: 650px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+}
+
+.adminMeetingModalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 25px;
+}
+
+.adminMeetingModalHeader h2 {
+  color: #191638;
+  font-size: 21px;
+  margin: 0 0 7px;
+}
+
+.adminMeetingModalHeader p {
+  color: #858398;
+  font-size: 12px;
+  margin: 0;
+}
+
+.adminMeetingModalHeader > button {
+  background: #f3f2f8;
+  color: #191638;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.adminMeetingDetails {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.adminMeetingDetails > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.adminMeetingDetails > div > span:first-child {
+  color: #9290a2;
+  font-size: 11px;
+}
+
+.adminMeetingDetails strong {
+  color: #191638;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.adminMeetingDetails .meetingNotes {
+  grid-column: 1 / -1;
+  background: #f8f8fc;
+  padding: 15px;
+  border-radius: 9px;
+}
+
+.meetingNotes p {
+  color: #666477;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.adminMeetingModalActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-top: 1px solid #eeeef4;
+  padding-top: 20px;
+  margin-top: 25px;
+}
+
+/* =====================================
+   ADMIN REPORTS & ANALYTICS
+===================================== */
+
+.adminReports {
+  width: 100%;
+}
+
+.adminReportStats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.adminReportStat {
+  background: white;
+  border: 1px solid #eeeef4;
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.reportStatIcon {
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+  flex-shrink: 0;
+}
+
+.reportStatIcon.purple {
+  background: #eeedff;
+  color: #7770f5;
+}
+
+.reportStatIcon.yellow {
+  background: #fff5df;
+  color: #d49b28;
+}
+
+.reportStatIcon.blue {
+  background: #eaf2ff;
+  color: #3976cf;
+}
+
+.reportStatIcon.green {
+  background: #e7f8ef;
+  color: #26965a;
+}
+
+.adminReportStat p {
+  margin: 0 0 7px;
+  color: #858398;
+  font-size: 12px;
+}
+
+.adminReportStat h2 {
+  color: #191638;
+  font-size: 23px;
+  margin: 0 0 7px;
+}
+
+.reportGrowth {
+  color: #26965a;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.adminReportCard {
+  background: white;
+  border: 1px solid #eeeef4;
+  border-radius: 14px;
+  padding: 23px;
+  margin-bottom: 22px;
+  min-width: 0;
+}
+
+.adminReportCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.adminReportCardHeader h2 {
+  color: #191638;
+  font-size: 17px;
+  margin: 0 0 7px;
+}
+
+.adminReportCardHeader p {
+  color: #858398;
+  font-size: 12px;
+  margin: 0;
+}
+
+.reportPeriod {
+  background: #f0efff;
+  color: #6854e8;
+  padding: 7px 13px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Application Bar Chart */
+
+.applicationChart {
+  height: 260px;
+  display: flex;
+  gap: 12px;
+}
+
+.chartYAxis {
+  width: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-bottom: 25px;
+  color: #9290a2;
+  font-size: 10px;
+}
+
+.chartPlot {
+  flex: 1;
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.chartGridLines {
+  position: absolute;
+  inset: 0 0 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.chartGridLines span {
+  border-top: 1px dashed #e9e8f0;
+  width: 100%;
+}
+
+.applicationBars {
+  height: calc(100% - 25px);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+.applicationBarColumn {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+  min-width: 0;
+}
+
+.applicationBarWrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.applicationBar {
+  width: min(28px, 80%);
+  min-height: 4px;
+  background: #7770f5;
+  border-radius: 6px 6px 0 0;
+  transition: height 0.3s ease;
+  cursor: pointer;
+}
+
+.applicationBar:hover {
+  background: #ffc857;
+}
+
+.applicationBarColumn > span {
+  color: #858398;
+  font-size: 10px;
+}
+
+/* Charts Grid */
+
+.adminReportChartsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.adminReportChartsGrid .adminReportCard {
+  margin-bottom: 22px;
+}
+
+/* Jobs by Category Donut */
+
+.categoryChart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 35px;
+  padding: 10px 0;
+}
+
+.categoryDonut {
+  width: 175px;
+  height: 175px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.categoryDonutCenter {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.categoryDonutCenter strong {
+  color: #191638;
+  font-size: 25px;
+}
+
+.categoryDonutCenter span {
+  color: #858398;
+  font-size: 11px;
+}
+
+.categoryLegend {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  flex: 1;
+}
+
+.categoryLegendItem,
+.categoryLegendItem > div {
+  display: flex;
+  align-items: center;
+}
+
+.categoryLegendItem {
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.categoryLegendItem > div {
+  gap: 9px;
+  color: #666477;
+  font-size: 12px;
+}
+
+.categoryLegendItem strong {
+  color: #191638;
+  font-size: 12px;
+}
+
+.categoryLegendDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Hiring Performance */
+
+.hiringResults {
+  display: flex;
+  flex-direction: column;
+  gap: 23px;
+  padding: 5px 0;
+}
+
+.hiringResultInfo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.hiringResultInfo span {
+  color: #666477;
+  font-size: 12px;
+}
+
+.hiringResultInfo strong {
+  color: #191638;
+  font-size: 12px;
+}
+
+.hiringProgressTrack {
+  width: 100%;
+  height: 9px;
+  background: #f0eff5;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.hiringProgressBar {
+  height: 100%;
+  border-radius: 20px;
+}
+
+/* Recent Activity */
+
+.adminActivityCard {
+  margin-bottom: 0;
+}
+
+.reportActivityList {
+  display: flex;
+  flex-direction: column;
+}
+
+.reportActivityItem {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 0;
+  border-top: 1px solid #f0eff5;
+}
+
+.reportActivityIcon {
+  width: 38px;
+  height: 38px;
+  background: #f0efff;
+  color: #7770f5;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+.reportActivityText {
+  flex: 1;
+}
+
+.reportActivityText strong {
+  color: #191638;
+  font-size: 12px;
+}
+
+.reportActivityText p {
+  color: #858398;
+  font-size: 11px;
+  margin: 5px 0 0;
+}
+
+.reportActivityDate {
+  color: #9290a2;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* =====================================
+   ADMIN ACCOUNT SETTINGS
+===================================== */
+
+.adminSettings {
+  width: 100%;
+}
+
+.adminSettingsCard {
+  background: white;
+  border: 1px solid #eeeef4;
+  border-radius: 14px;
+  padding: 25px;
+  margin-bottom: 22px;
+}
+
+.adminSettingsCardHeader {
+  margin-bottom: 23px;
+}
+
+.adminSettingsCardHeader h2 {
+  color: #191638;
+  font-size: 18px;
+  margin: 0 0 7px;
+}
+
+.adminSettingsCardHeader p {
+  color: #858398;
+  font-size: 12px;
+  margin: 0;
+}
+
+.adminSettingsMessage {
+  padding: 13px 16px;
+  border-radius: 9px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  font-size: 13px;
+}
+
+.adminSettingsMessage.success {
+  background: #e7f8ef;
+  color: #26965a;
+}
+
+.adminSettingsMessage.error {
+  background: #ffeded;
+  color: #d64e4e;
+}
+
+.adminSettingsMessage button {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.adminSettingsProfile {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 25px;
+  margin-bottom: 25px;
+  border-bottom: 1px solid #f0eff5;
+}
+
+.adminSettingsAvatar {
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  background: #eeedff;
+  color: #7770f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  font-weight: 700;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.adminSettingsAvatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.adminSettingsPhotoActions strong {
+  color: #191638;
+  font-size: 13px;
+}
+
+.adminSettingsPhotoActions p {
+  color: #9290a2;
+  font-size: 11px;
+  margin: 6px 0 12px;
+}
+
+.adminUploadButton {
+  display: inline-block;
+  background: #f0efff;
+  color: #6854e8;
+  padding: 9px 14px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.adminRemovePhoto {
+  border: none;
+  background: transparent;
+  color: #d64e4e;
+  font-size: 11px;
+  margin-left: 12px;
+  cursor: pointer;
+}
+
+.adminSettingsFormGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.adminSettingsField {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.adminSettingsField label {
+  color: #191638;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.adminSettingsField input {
+  width: 100%;
+  height: 43px;
+  padding: 0 13px;
+  border: 1px solid #e8e7ef;
+  border-radius: 8px;
+  outline: none;
+  background: white;
+  color: #191638;
+  font-size: 12px;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+
+.adminSettingsField input:focus {
+  border-color: #7770f5;
+}
+
+.adminSettingsField input::placeholder {
+  color: #aaa8b6;
+}
+
+.adminSettingsActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.adminSettingsActions button {
+  border: none;
+  border-radius: 8px;
+  padding: 11px 18px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.adminSaveButton {
+  background: #7770f5;
+  color: white;
+}
+
+.adminSaveButton:hover {
+  background: #6854e8;
+}
+
+.adminResetButton {
+  background: #f1f0f5;
+  color: #666477;
+}
+
+.adminResetButton:hover {
+  background: #e6e5ed;
+}
+
+/* Notification Preferences */
+
+.adminNotificationList {
+  display: flex;
+  flex-direction: column;
+}
+
+.adminNotificationItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 17px 0;
+  border-top: 1px solid #f0eff5;
+  cursor: pointer;
+}
+
+.adminNotificationItem strong {
+  color: #191638;
+  font-size: 12px;
+}
+
+.adminNotificationItem p {
+  color: #9290a2;
+  font-size: 11px;
+  margin: 6px 0 0;
+}
+
+.adminNotificationItem input {
+  width: 18px;
+  height: 18px;
+  accent-color: #7770f5;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.adminAvatar {
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.adminAvatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+@media (max-width: 650px) {
+  .adminSettingsCard {
+    padding: 18px;
+  }
+
+  .adminSettingsFormGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .adminSettingsProfile {
+    align-items: flex-start;
+  }
+
+  .adminSettingsActions {
+    flex-wrap: wrap;
+  }
+
+  .adminSettingsActions button {
+    flex: 1;
+  }
+
+  .adminNotificationItem {
+    align-items: flex-start;
+  }
+
+  .adminRemovePhoto {
+    margin: 10px 0 0;
+    display: block;
+  }
+}
+/* Responsive */
+
+@media (max-width: 1100px) {
+  .adminReportStats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .adminReportChartsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .adminReportStats {
+    grid-template-columns: 1fr;
+  }
+
+  .adminReportStat {
+    padding: 17px;
+  }
+
+  .adminReportCard {
+    padding: 17px;
+  }
+
+  .categoryChart {
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  .categoryLegend {
+    width: 100%;
+  }
+
+  .applicationBars {
+    gap: 4px;
+  }
+
+  .applicationBar {
+    width: 65%;
+  }
+
+  .applicationBarColumn > span {
+    font-size: 9px;
+  }
+
+  .reportActivityItem {
+    align-items: flex-start;
+  }
+
+  .reportActivityDate {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .adminMeetingStats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .adminMeetingStats {
+    grid-template-columns: 1fr;
+  }
+
+  .adminMeetingToolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .adminMeetingSearch {
+    max-width: none;
+  }
+
+  .adminMeetingToolbar select {
+    width: 100%;
+  }
+
+  .adminMeetingTableHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .adminMeetingDetails {
+    grid-template-columns: 1fr;
+  }
+
+  .adminMeetingDetails .meetingNotes {
+    grid-column: auto;
+  }
+
+  .adminMeetingModal {
+    padding: 20px;
+  }
+}
+
 /* Responsive Applications */
 
 @media (max-width: 900px) {

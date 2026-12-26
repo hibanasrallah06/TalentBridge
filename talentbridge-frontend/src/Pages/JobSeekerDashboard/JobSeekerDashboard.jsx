@@ -1,10 +1,30 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { NavLink } from "react-router-dom";
 import JobSeekerOverview from "./JobSeekerOverview";
 import JobSeekerProfile from "./JobSeekerProfile";
+import JobSeekerApplications from "./JobSeekerApplications";
+import JobSeekerSavedJobs from "./JobSeekerSavedJobs";
+import JobSeekerMeetings from "./JobSeekerMeetings";
 
 function JobSeekerDashboard() {
   const [activeSection, setActiveSection] = useState("Overview");
+
+  const [profilePhoto, setProfilePhoto] = useState(
+    () => localStorage.getItem("jobSeekerProfilePhoto") || "",
+  );
+
+  useEffect(() => {
+    const updateProfilePhoto = () => {
+      setProfilePhoto(localStorage.getItem("jobSeekerProfilePhoto") || "");
+    };
+
+    window.addEventListener("profilePhotoUpdated", updateProfilePhoto);
+
+    return () => {
+      window.removeEventListener("profilePhotoUpdated", updateProfilePhoto);
+    };
+  }, []);
+
   const handleNavigate = (section) => {
     setActiveSection(section);
   };
@@ -41,12 +61,6 @@ function JobSeekerDashboard() {
       heading: "Meeting Requests",
       description: "Manage your meetings with companies.",
     },
-    {
-      title: "Account Settings",
-      icon: "⚙",
-      heading: "Account Settings",
-      description: "Manage your account preferences and security.",
-    },
   ];
 
   return (
@@ -78,7 +92,9 @@ function JobSeekerDashboard() {
 
         <div className="dashboardSidebarBottom">
           <div className="companySidebarInfo">
-            <div className="companySidebarAvatar">J</div>
+            <div className="companySidebarAvatar">
+              {profilePhoto ? <img src={profilePhoto} alt="Profile" /> : "J"}
+            </div>{" "}
             <div>
               <h4>Job Seeker Name</h4>
               <p>Job Seeker Account</p>
@@ -111,12 +127,20 @@ function JobSeekerDashboard() {
             <JobSeekerOverview onNavigate={handleNavigate} />
           )}
           {activeSection === "My Profile" && <JobSeekerProfile />}
-          {activeSection !== "Overview" || "My Profile" && (
-            <div>
-              <h2>{activeSection}</h2>
-              <p>This section will be developed next.</p>
-            </div>
-          )}
+          {activeSection === "My Applications" && <JobSeekerApplications />}
+          {activeSection === "Saved Jobs" && <JobSeekerSavedJobs />}
+          {activeSection === "Meeting Requests" && <JobSeekerMeetings />}
+
+          {activeSection !== "Overview" &&
+            activeSection !== "My Profile" &&
+            activeSection !== "My Applications" &&
+            activeSection !== "Saved Jobs" &&
+            activeSection !== "Meeting Requests" && (
+              <div>
+                <h2>{activeSection}</h2>
+                <p>This section will be developed next.</p>
+              </div>
+            )}
         </div>
       </main>
     </div>

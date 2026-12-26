@@ -119,6 +119,22 @@ function BrowseJobs() {
     setMessage("Thank you! You have successfully subscribed.");
     setEmail("");
   };
+  const handleSaveJob = (job) => {
+    const savedJobs = JSON.parse(localStorage.getItem("savedJobs") || "[]");
+
+    const alreadySaved = savedJobs.some((savedJob) => savedJob.id === job.id);
+
+    if (alreadySaved) {
+      alert("This job is already saved.");
+      return;
+    }
+
+    const updatedJobs = [...savedJobs, job];
+
+    localStorage.setItem("savedJobs", JSON.stringify(updatedJobs));
+
+    alert("Job saved successfully!");
+  };
 
   return (
     <div className="browseJobsPage">
@@ -229,6 +245,14 @@ function BrowseJobs() {
 
                 <p>{job.description}</p>
 
+                <button
+                  type="button"
+                  className="saveJobBtn"
+                  onClick={() => handleSaveJob(job)}
+                >
+                  ♡ Save Job
+                </button>
+                
                 <div className="jobCardActions">
                   <button
                     type="button"
